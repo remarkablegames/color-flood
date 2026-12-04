@@ -29,8 +29,8 @@ describe('Game component', () => {
 
     render(<Game difficulty={difficulty} random={random} />);
 
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('3');
-    expect(screen.getByTestId('progress')).toHaveTextContent('25%');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('3');
+    expect(screen.getByLabelText('Flooded')).toHaveTextContent('25%');
     expect(
       screen.getByRole('button', { name: 'Flood with Red' }),
     ).toBeDisabled();
@@ -43,13 +43,13 @@ describe('Game component', () => {
 
     await user.click(screen.getByRole('button', { name: 'Flood with Blue' }));
 
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('2');
-    expect(screen.getByTestId('progress')).toHaveTextContent('75%');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('2');
+    expect(screen.getByLabelText('Flooded')).toHaveTextContent('75%');
 
     await user.click(screen.getByRole('button', { name: 'Flood with Red' }));
 
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('1');
-    expect(screen.getByTestId('progress')).toHaveTextContent('100%');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('1');
+    expect(screen.getByLabelText('Flooded')).toHaveTextContent('100%');
     expect(
       screen.getByText('🎉 You flooded the board in 2 moves!'),
     ).toBeInTheDocument();
@@ -68,7 +68,7 @@ describe('Game component', () => {
 
     await user.click(screen.getByRole('button', { name: 'Flood with Blue' }));
 
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('0');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('0');
     expect(
       screen.getByText('Out of moves — 75% flooded. Try again from the menu.'),
     ).toBeInTheDocument();

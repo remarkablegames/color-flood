@@ -44,7 +44,7 @@ describe('App component', () => {
     ).not.toBeInTheDocument();
     expect(screen.getByText('Easy')).toBeInTheDocument();
     expect(screen.getByText(/10 × 10/)).toBeInTheDocument();
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('20');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('20');
     expect(screen.getAllByRole('button', { name: /^Flood with/ })).toHaveLength(
       5,
     );
@@ -67,7 +67,7 @@ describe('App component', () => {
 
     await user.click(availableColors[0]);
 
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('24');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('24');
 
     await user.click(screen.getByRole('button', { name: 'Menu' }));
 
@@ -83,6 +83,6 @@ describe('App component', () => {
     expect(
       screen.getByRole('region', { name: 'Color Flood game' }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('25');
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('25');
   });
 });

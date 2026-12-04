@@ -32,7 +32,7 @@ export function Game({ difficulty, random }: GameProps) {
           </dt>
           <dd
             className="text-2xl font-bold text-slate-900 tabular-nums dark:text-white"
-            data-testid="moves-left"
+            aria-label="Moves left"
           >
             {movesLeft}
           </dd>
@@ -43,7 +43,7 @@ export function Game({ difficulty, random }: GameProps) {
           </dt>
           <dd
             className="text-2xl font-bold text-slate-900 tabular-nums dark:text-white"
-            data-testid="progress"
+            aria-label="Flooded"
           >
             {progress}%
           </dd>
