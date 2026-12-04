@@ -79,11 +79,11 @@ export function Board({
         {showArrow && (
           <div
             aria-label="Start here"
-            className="pointer-events-none absolute -top-6 -translate-x-1/2 animate-bounce motion-reduce:animate-none"
+            className="pointer-events-none absolute -top-6 -translate-x-1/2 animate-bounce motion-reduce:animate-none sm:-top-7"
             style={{ left: `calc(50% / ${String(board.length)})` }}
           >
             <svg
-              className="h-5 w-5 text-slate-400 dark:text-slate-300"
+              className="h-6 w-6 text-slate-500 sm:h-7 sm:w-7 dark:text-slate-400"
               fill="none"
               stroke="currentColor"
               stroke-linecap="round"
@@ -95,6 +95,7 @@ export function Board({
             </svg>
           </div>
         )}
+
         <div
           aria-hidden="true"
           className="grid gap-[2px]"
