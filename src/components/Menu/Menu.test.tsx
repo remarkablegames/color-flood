@@ -20,13 +20,11 @@ describe('Menu component', () => {
 
     expect(
       screen.getByRole('heading', { level: 2, name: 'New game' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('Difficulty', { selector: 'p' }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
+    expect(screen.getByText('Difficulty', { selector: 'p' })).toBeVisible();
     expect(
       screen.getByText(/14 × 14 grid · 6 colors · 25 moves/),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(screen.getByRole('button', { name: 'Normal' })).toHaveAttribute(
       'aria-pressed',
       'true',

@@ -11,9 +11,7 @@ describe('GameStatus component', () => {
   it('shows instructions while playing', () => {
     renderStatus('playing');
 
-    expect(
-      screen.getByText('Pick a color to flood the board.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Pick a color to flood the board.')).toBeVisible();
   });
 
   it('celebrates a win', () => {
@@ -21,7 +19,7 @@ describe('GameStatus component', () => {
 
     expect(
       screen.getByText('🎉 You flooded the board in 3 moves!'),
-    ).toBeInTheDocument();
+    ).toBeVisible();
   });
 
   it('shows the result of a loss', () => {
@@ -29,6 +27,6 @@ describe('GameStatus component', () => {
 
     expect(
       screen.getByText('Out of moves — 82% flooded. Try again from the menu.'),
-    ).toBeInTheDocument();
+    ).toBeVisible();
   });
 });

@@ -10,22 +10,22 @@ describe('App component', () => {
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Color Flood' }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(
       screen.getByRole('region', { name: 'Color Flood menu' }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(
       screen.queryByRole('region', { name: 'Color Flood game' }),
     ).not.toBeInTheDocument();
     expect(
       screen.getByText(/14 × 14 grid · 6 colors · 25 moves/),
-    ).toBeInTheDocument();
+    ).toBeVisible();
 
     await user.click(screen.getByRole('button', { name: 'Easy' }));
 
     expect(
       screen.getByText(/10 × 10 grid · 5 colors · 20 moves/),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(screen.getByRole('button', { name: 'Easy' })).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -35,7 +35,7 @@ describe('App component', () => {
 
     expect(
       screen.getByRole('region', { name: 'Color Flood game' }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(
       screen.queryByRole('region', { name: 'Color Flood menu' }),
     ).not.toBeInTheDocument();
@@ -48,8 +48,8 @@ describe('App component', () => {
     expect(
       screen.queryByText(/Flood the board from the top-left/),
     ).not.toBeInTheDocument();
-    expect(screen.getByText('Easy')).toBeInTheDocument();
-    expect(screen.getByText(/10 × 10/)).toBeInTheDocument();
+    expect(screen.getByText('Easy')).toBeVisible();
+    expect(screen.getByText(/10 × 10/)).toBeVisible();
     expect(screen.getByLabelText('Moves left')).toHaveTextContent('20');
     expect(screen.getAllByRole('button', { name: /^Flood with/ })).toHaveLength(
       5,
@@ -79,7 +79,7 @@ describe('App component', () => {
 
     expect(
       screen.getByRole('region', { name: 'Color Flood menu' }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(
       screen.queryByRole('region', { name: 'Color Flood game' }),
     ).not.toBeInTheDocument();
@@ -88,7 +88,7 @@ describe('App component', () => {
 
     expect(
       screen.getByRole('region', { name: 'Color Flood game' }),
-    ).toBeInTheDocument();
+    ).toBeVisible();
     expect(
       screen.queryByRole('heading', { level: 1, name: 'Color Flood' }),
     ).not.toBeInTheDocument();
