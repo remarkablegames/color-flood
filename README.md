@@ -6,7 +6,7 @@
 
 [![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
 [![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template)
+[![codecov](https://codecov.io/gh/remarkablegames/color-flood/graph/badge.svg?token=R1WrClC9wL)](https://codecov.io/gh/remarkablegames/color-flood)
 
 ⚡ Vite React Tailwind Template
 
