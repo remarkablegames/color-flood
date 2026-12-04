@@ -29,17 +29,19 @@ export function App() {
 
   return (
     <main className="flex min-h-dvh w-full flex-col items-center justify-center gap-6 px-3 py-8 sm:px-6">
-      <header className="text-center">
-        <div className="flex items-center justify-center gap-2">
-          <img alt="" className="h-12 w-12" src="logo.svg" />
-          <h1 className="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400">
-            Color Flood
-          </h1>
-        </div>
-        <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
-          Flood the board from the top-left. Pick a color to spread.
-        </p>
-      </header>
+      {screen === 'menu' && (
+        <header className="text-center">
+          <div className="flex items-center justify-center gap-2">
+            <img alt="" className="h-12 w-12" src="logo.svg" />
+            <h1 className="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400">
+              Color Flood
+            </h1>
+          </div>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
+            Flood the board from the top-left. Pick a color to spread.
+          </p>
+        </header>
+      )}
 
       <section
         aria-label={screen === 'menu' ? 'Color Flood menu' : 'Color Flood game'}
