@@ -97,4 +97,24 @@ describe('App component', () => {
     ).not.toBeInTheDocument();
     expect(screen.getByLabelText('Moves left')).toHaveTextContent('25');
   });
+
+  it('restarts the game', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'New game' }));
+
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('25');
+
+    const availableColors = screen
+      .getAllByRole('button', { name: /^Flood with/ })
+      .filter((button) => !button.matches(':disabled'));
+    await user.click(availableColors[0]);
+
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('24');
+
+    await user.click(screen.getByRole('button', { name: 'Restart' }));
+
+    expect(screen.getByLabelText('Moves left')).toHaveTextContent('25');
+  });
 });

@@ -1,3 +1,5 @@
+import type { Ref } from 'react';
+import { useImperativeHandle } from 'react';
 import { getDifficultyColors } from 'src/config/game';
 import { useColorFlood } from 'src/hooks/useColorFlood';
 import type { Difficulty } from 'src/types/game';
@@ -9,9 +11,14 @@ import { GameStatus } from '../GameStatus';
 interface GameProps {
   difficulty: Difficulty;
   random?: () => number;
+  ref?: Ref<GameHandle>;
 }
 
-export function Game({ difficulty, random }: GameProps) {
+export interface GameHandle {
+  restart: () => void;
+}
+
+export function Game({ difficulty, random, ref }: GameProps) {
   const {
     board,
     status,
@@ -22,7 +29,16 @@ export function Game({ difficulty, random }: GameProps) {
     newlyFloodedCells,
     progress,
     flood,
+    restart,
   } = useColorFlood(difficulty, random);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      restart,
+    }),
+    [restart],
+  );
 
   return (
     <div className="flex flex-col gap-4">

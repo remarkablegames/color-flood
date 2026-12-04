@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { DEFAULT_DIFFICULTY, DIFFICULTY_BY_ID } from 'src/config/game';
 import type { DifficultyId } from 'src/types/game';
 
 import { Button } from '../Button';
+import type { GameHandle } from '../Game';
 import { Game } from '../Game';
 import { Menu } from '../Menu';
 
@@ -14,6 +15,7 @@ const CARD_CLASS_NAME =
 export function App() {
   const [screen, setScreen] = useState<Screen>('menu');
   const [difficulty, setDifficulty] = useState(DEFAULT_DIFFICULTY);
+  const gameRef = useRef<GameHandle>(null);
 
   function handleDifficultyChange(id: DifficultyId) {
     setDifficulty(DIFFICULTY_BY_ID[id]);
@@ -65,6 +67,17 @@ export function App() {
               >
                 Menu
               </Button>
+
+              <Button
+                variant="outline"
+                size="sm"
+                startIcon={<span aria-hidden="true">↻</span>}
+                onClick={() => gameRef.current?.restart()}
+                type="button"
+              >
+                Restart
+              </Button>
+
               <p className="text-right text-sm text-slate-500 dark:text-slate-400">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                   {difficulty.label}
@@ -74,7 +87,7 @@ export function App() {
               </p>
             </div>
 
-            <Game difficulty={difficulty} />
+            <Game ref={gameRef} difficulty={difficulty} />
           </div>
         )}
       </section>

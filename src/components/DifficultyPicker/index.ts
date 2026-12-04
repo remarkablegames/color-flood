@@ -1,1 +1,1 @@
-export { DifficultyPicker } from './DifficultyPicker';
+export * from './DifficultyPicker';

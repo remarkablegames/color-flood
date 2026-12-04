@@ -1,1 +1,1 @@
-export { GameStatus } from './GameStatus';
+export * from './GameStatus';
