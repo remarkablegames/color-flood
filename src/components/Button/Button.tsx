@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
+import { hover, select } from 'websfx';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'base' | 'gradient' | 'outline' | 'pill';
@@ -31,6 +32,8 @@ export function Button({
   fullWidth,
   startIcon,
   disabled,
+  onClick,
+  onMouseEnter,
   ...props
 }: ButtonProps) {
   const base =
@@ -54,6 +57,14 @@ export function Button({
       disabled={disabled}
       aria-pressed={ariaPressed}
       className={classes}
+      onClick={(event) => {
+        select();
+        onClick?.(event);
+      }}
+      onMouseEnter={(event) => {
+        hover();
+        onMouseEnter?.(event);
+      }}
     >
       {startIcon && (
         <span aria-hidden="true" className="mr-px shrink-0">

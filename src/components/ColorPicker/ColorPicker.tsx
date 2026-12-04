@@ -1,4 +1,5 @@
 import type { Color, ColorId } from 'src/types/game';
+import { hover } from 'websfx';
 
 interface ColorPickerProps {
   colors: Color[];
@@ -36,6 +37,9 @@ export function ColorPicker({
             key={color.id}
             onClick={() => {
               onSelect(color.id);
+            }}
+            onMouseEnter={() => {
+              hover();
             }}
             type="button"
           >

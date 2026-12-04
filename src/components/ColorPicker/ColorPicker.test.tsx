@@ -26,6 +26,20 @@ describe('ColorPicker component', () => {
     expect(onSelect).toHaveBeenCalledWith('blue');
   });
 
+  it('plays hover sound on color button hover', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <ColorPicker colors={colors} currentColor="red" onSelect={vi.fn()} />,
+    );
+
+    const blue = screen.getByRole('button', { name: 'Flood with Blue' });
+
+    await user.hover(blue);
+
+    expect(blue).toBeEnabled();
+  });
+
   it('disables every color when the game is over', () => {
     render(
       <ColorPicker

@@ -1,8 +1,9 @@
 import type { Ref } from 'react';
-import { useImperativeHandle } from 'react';
+import { useEffect, useImperativeHandle } from 'react';
 import { getDifficultyColors } from 'src/config/game';
 import { useColorFlood } from 'src/hooks/useColorFlood';
-import type { Difficulty } from 'src/types/game';
+import type { ColorId, Difficulty } from 'src/types/game';
+import { error, success, type } from 'websfx';
 
 import { Board } from '../Board';
 import { ColorPicker } from '../ColorPicker';
@@ -41,6 +42,27 @@ export function Game({ difficulty, random, ref }: GameProps) {
     [restart],
   );
 
+  const handleSelect = (color: ColorId) => {
+    flood(color);
+    type();
+  };
+
+  useEffect(() => {
+    if (status === 'won') {
+      success({ pitch: 1.5 });
+    } else if (status === 'lost') {
+      error({ volume: 0.3 });
+    }
+  }, [status]);
+
+  useEffect(() => {
+    if (newlyFloodedCells.length > 0) {
+      setTimeout(() => {
+        type();
+      }, 50);
+    }
+  }, [newlyFloodedCells]);
+
   return (
     <div className="flex flex-col gap-4">
       <Confetti status={status} />
@@ -51,7 +73,7 @@ export function Game({ difficulty, random, ref }: GameProps) {
         colors={getDifficultyColors(difficulty)}
         currentColor={currentColor}
         disabled={status !== 'playing'}
-        onSelect={flood}
+        onSelect={handleSelect}
       />
 
       <Board
