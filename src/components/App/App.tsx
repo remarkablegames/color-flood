@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DEFAULT_DIFFICULTY, DIFFICULTY_BY_ID } from 'src/config/game';
 import type { DifficultyId } from 'src/types/game';
 
+import { Button } from '../Button';
 import { Game } from '../Game';
 import { Menu } from '../Menu';
 
@@ -53,14 +54,15 @@ export function App() {
         ) : (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
-              <button
-                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              <Button
+                variant="outline"
+                size="sm"
+                startIcon={<span aria-hidden="true">←</span>}
                 onClick={openMenu}
                 type="button"
               >
-                <span aria-hidden="true">← </span>
                 Menu
-              </button>
+              </Button>
               <p className="text-right text-sm text-slate-500 dark:text-slate-400">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                   {difficulty.label}

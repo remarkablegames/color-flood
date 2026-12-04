@@ -1,5 +1,6 @@
 import type { Difficulty, DifficultyId } from 'src/types/game';
 
+import { Button } from '../Button';
 import { DifficultyPicker } from '../DifficultyPicker';
 
 interface MenuProps {
@@ -32,13 +33,15 @@ export function Menu({ difficulty, onChangeDifficulty, onStart }: MenuProps) {
         {difficulty.colorIds.length} colors · {difficulty.moveLimit} moves
       </p>
 
-      <button
-        className="w-full rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-sky-400 hover:to-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none active:from-sky-600 active:to-indigo-600 dark:shadow-indigo-950/40 dark:focus-visible:ring-offset-slate-900"
+      <Button
+        variant="gradient"
+        size="base"
+        fullWidth
         onClick={onStart}
         type="button"
       >
         New game
-      </button>
+      </Button>
 
       <p className="rounded-2xl bg-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-600 dark:bg-slate-800 dark:text-slate-300">
         Your flood starts in the top-left corner. Each color spreads through

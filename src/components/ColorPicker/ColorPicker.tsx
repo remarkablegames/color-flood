@@ -26,7 +26,7 @@ export function ColorPicker({
           ? 'cursor-not-allowed opacity-40'
           : isCurrent
             ? ''
-            : 'hover:-translate-y-0.5 hover:bg-slate-100 dark:hover:bg-slate-800';
+            : 'cursor-pointer hover:-translate-y-0.5 hover:bg-slate-100 dark:hover:bg-slate-800';
 
         return (
           <button
