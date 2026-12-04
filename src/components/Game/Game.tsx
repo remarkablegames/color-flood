@@ -19,6 +19,7 @@ export function Game({ difficulty, random }: GameProps) {
     movesLeft,
     movesUsed,
     floodedCells,
+    newlyFloodedCells,
     progress,
     flood,
   } = useColorFlood(difficulty, random);
@@ -60,7 +61,12 @@ export function Game({ difficulty, random }: GameProps) {
         />
       </div>
 
-      <Board board={board} floodedCells={floodedCells} progress={progress} />
+      <Board
+        board={board}
+        floodedCells={floodedCells}
+        newlyFloodedCells={newlyFloodedCells}
+        progress={progress}
+      />
 
       <ColorPicker
         colors={getDifficultyColors(difficulty)}

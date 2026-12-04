@@ -81,6 +81,28 @@ describe('useColorFlood', () => {
     expect(result.current.status).toBe('won');
   });
 
+  it('computes newlyFloodedCells delta after each flood move', () => {
+    const random = createRandom([0, 0.9, 0.9, 0]);
+    const { result } = renderHook(() => useColorFlood(difficulty, random));
+
+    expect(result.current.newlyFloodedCells).toEqual([]);
+
+    act(() => {
+      result.current.flood('blue');
+    });
+
+    expect(result.current.newlyFloodedCells).toEqual([
+      [1, 0],
+      [0, 1],
+    ]);
+
+    act(() => {
+      result.current.flood('red');
+    });
+
+    expect(result.current.newlyFloodedCells).toEqual([[1, 1]]);
+  });
+
   it('loses when the move limit is reached', () => {
     const random = createRandom([0, 0.9, 0.9, 0]);
     const { result } = renderHook(() =>

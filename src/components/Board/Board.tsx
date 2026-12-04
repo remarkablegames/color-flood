@@ -1,16 +1,71 @@
+import { useEffect, useRef } from 'react';
 import { COLOR_MAP } from 'src/config/game';
 import type { Board as BoardGrid, CellCoordinate } from 'src/types/game';
+
+const STAGGER_MS = 25;
+const ANIMATION_DURATION_MS = 180;
 
 interface BoardProps {
   board: BoardGrid;
   floodedCells: CellCoordinate[];
+  newlyFloodedCells: CellCoordinate[];
   progress: number;
 }
 
-export function Board({ board, floodedCells, progress }: BoardProps) {
+export function Board({
+  board,
+  floodedCells,
+  newlyFloodedCells,
+  progress,
+}: BoardProps) {
   const flooded = new Set(
     floodedCells.map(([row, column]) => `${String(row)}:${String(column)}`),
   );
+  const cellRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-move: reduce)').matches;
+
+    if (prefersReducedMotion || newlyFloodedCells.length === 0) {
+      return;
+    }
+
+    newlyFloodedCells.forEach(([row, column], index) => {
+      const key = `${String(row)}:${String(column)}`;
+      const element = cellRefs.current[key];
+
+      /* v8 ignore start */
+      if (!element || typeof element.animate !== 'function') {
+        return;
+      }
+
+      element.animate(
+        [
+          {
+            transform: 'scale(1)',
+            boxShadow: '0 0 0 0 rgba(255, 255, 255, 0.6)',
+          },
+          {
+            transform: 'scale(1.08)',
+            boxShadow: '0 0 0 4px rgba(255, 255, 255, 0.35)',
+          },
+          {
+            transform: 'scale(1)',
+            boxShadow: '0 0 0 0 rgba(255, 255, 255, 0)',
+          },
+        ],
+        {
+          duration: ANIMATION_DURATION_MS,
+          delay: index * STAGGER_MS,
+          easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          fill: 'both',
+        },
+      );
+      /* v8 ignore stop */
+    });
+  }, [newlyFloodedCells]);
 
   return (
     <div
@@ -32,7 +87,10 @@ export function Board({ board, floodedCells, progress }: BoardProps) {
 
             return (
               <div
-                className={`aspect-square rounded-[3px] transition-colors duration-150 motion-reduce:transition-none ${
+                ref={(element) => {
+                  cellRefs.current[key] = element ?? null;
+                }}
+                className={`aspect-square rounded-[3px] motion-reduce:transition-none ${
                   COLOR_MAP[colorId].swatchClassName
                 } ${isFlooded ? 'ring-1 ring-white/30 ring-inset' : ''}`}
                 data-color={colorId}

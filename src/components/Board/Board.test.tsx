@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import type { Board as BoardGrid } from 'src/types/game';
+import type { Board as BoardGrid, CellCoordinate } from 'src/types/game';
 
 import { Board } from '.';
 
@@ -8,16 +8,19 @@ const board: BoardGrid = [
   ['red', 'red'],
 ];
 
+const floodedCells: CellCoordinate[] = [
+  [0, 0],
+  [1, 0],
+  [1, 1],
+];
+
 describe('Board component', () => {
   it('renders the grid and marks flooded cells', () => {
     render(
       <Board
         board={board}
-        floodedCells={[
-          [0, 0],
-          [1, 0],
-          [1, 1],
-        ]}
+        floodedCells={floodedCells}
+        newlyFloodedCells={[]}
         progress={75}
       />,
     );
@@ -34,5 +37,26 @@ describe('Board component', () => {
     expect(cells[1]).toHaveAttribute('data-flooded', 'false');
     expect(cells[2]).toHaveAttribute('data-flooded', 'true');
     expect(cells[3]).toHaveAttribute('data-flooded', 'true');
+  });
+
+  it('accepts newlyFloodedCells without breaking rendering', () => {
+    render(
+      <Board
+        board={board}
+        floodedCells={floodedCells}
+        newlyFloodedCells={[
+          [0, 0],
+          [1, 0],
+        ]}
+        progress={75}
+      />,
+    );
+
+    const image = screen.getByRole('img', {
+      name: 'Game board, 75% flooded',
+    });
+    const cells = image.querySelectorAll('[data-color]');
+
+    expect(cells).toHaveLength(4);
   });
 });
