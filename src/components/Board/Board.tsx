@@ -86,9 +86,9 @@ export function Board({
               className="h-6 w-6 text-slate-500 sm:h-7 sm:w-7 dark:text-slate-400"
               fill="none"
               stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
               viewBox="0 0 24 24"
             >
               <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
