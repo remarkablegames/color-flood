@@ -21,14 +21,13 @@ export function Game({ difficulty, random }: GameProps) {
     floodedCells,
     progress,
     flood,
-    newGame,
   } = useColorFlood(difficulty, random);
 
   return (
-    <section aria-label="Color Flood game" className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <dl className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-slate-100 px-4 py-2.5 text-center dark:bg-slate-800">
-          <dt className="text-[0.65rem] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+          <dt className="text-sm font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
             Moves left
           </dt>
           <dd
@@ -39,7 +38,7 @@ export function Game({ difficulty, random }: GameProps) {
           </dd>
         </div>
         <div className="rounded-2xl bg-slate-100 px-4 py-2.5 text-center dark:bg-slate-800">
-          <dt className="text-[0.65rem] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+          <dt className="text-sm font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
             Flooded
           </dt>
           <dd
@@ -70,12 +69,7 @@ export function Game({ difficulty, random }: GameProps) {
         onSelect={flood}
       />
 
-      <GameStatus
-        movesUsed={movesUsed}
-        onNewGame={newGame}
-        progress={progress}
-        status={status}
-      />
-    </section>
+      <GameStatus movesUsed={movesUsed} progress={progress} status={status} />
+    </div>
   );
 }

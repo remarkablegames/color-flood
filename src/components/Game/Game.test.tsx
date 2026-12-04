@@ -23,9 +23,9 @@ function createRandom(values: number[]): () => number {
 }
 
 describe('Game component', () => {
-  it('plays, wins, and starts a new game', async () => {
+  it('plays to a win', async () => {
     const user = userEvent.setup();
-    const random = createRandom([0, 0.9, 0.9, 0, 0.9, 0, 0, 0.9]);
+    const random = createRandom([0, 0.9, 0.9, 0]);
 
     render(<Game difficulty={difficulty} random={random} />);
 
@@ -56,14 +56,6 @@ describe('Game component', () => {
     expect(
       screen.getByRole('button', { name: 'Flood with Blue' }),
     ).toBeDisabled();
-
-    await user.click(screen.getByRole('button', { name: 'New game' }));
-
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('3');
-    expect(screen.getByTestId('progress')).toHaveTextContent('25%');
-    expect(
-      screen.getByText('Pick a color to flood the board.'),
-    ).toBeInTheDocument();
   });
 
   it('loses when the move limit is reached', async () => {
@@ -78,7 +70,7 @@ describe('Game component', () => {
 
     expect(screen.getByTestId('moves-left')).toHaveTextContent('0');
     expect(
-      screen.getByText('Out of moves — 75% flooded. Try again!'),
+      screen.getByText('Out of moves — 75% flooded. Try again from the menu.'),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Flood with Blue' }),

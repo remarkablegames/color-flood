@@ -81,31 +81,6 @@ describe('useColorFlood', () => {
     expect(result.current.status).toBe('won');
   });
 
-  it('starts a fresh game', () => {
-    const random = createRandom([0, 0.9, 0.9, 0, 0.9, 0, 0, 0.9]);
-    const { result } = renderHook(() => useColorFlood(difficulty, random));
-
-    act(() => {
-      result.current.flood('blue');
-      result.current.flood('red');
-    });
-
-    expect(result.current.status).toBe('won');
-
-    act(() => {
-      result.current.newGame();
-    });
-
-    expect(result.current.board).toEqual([
-      ['blue', 'red'],
-      ['red', 'blue'],
-    ]);
-    expect(result.current.progress).toBe(25);
-    expect(result.current.movesLeft).toBe(3);
-    expect(result.current.movesUsed).toBe(0);
-    expect(result.current.status).toBe('playing');
-  });
-
   it('loses when the move limit is reached', () => {
     const random = createRandom([0, 0.9, 0.9, 0]);
     const { result } = renderHook(() =>

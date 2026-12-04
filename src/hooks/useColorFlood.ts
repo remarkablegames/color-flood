@@ -17,7 +17,6 @@ export interface UseColorFloodResult {
   floodedCells: CellCoordinate[];
   progress: number;
   flood: (color: ColorId) => void;
-  newGame: () => void;
 }
 
 export function useColorFlood(
@@ -28,10 +27,6 @@ export function useColorFlood(
 
   function flood(color: ColorId) {
     setGame((state) => playMove(state, color, difficulty.moveLimit));
-  }
-
-  function newGame() {
-    setGame(createGame(difficulty, random));
   }
 
   const floodedCells = getFloodedCells(game.board);
@@ -47,6 +42,5 @@ export function useColorFlood(
     floodedCells,
     progress,
     flood,
-    newGame,
   };
 }

@@ -1,18 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import type { GamePhase } from 'src/types/game';
 
 import { GameStatus } from '.';
 
 function renderStatus(status: GamePhase) {
-  render(
-    <GameStatus
-      movesUsed={3}
-      onNewGame={vi.fn()}
-      progress={82}
-      status={status}
-    />,
-  );
+  render(<GameStatus movesUsed={3} progress={82} status={status} />);
 }
 
 describe('GameStatus component', () => {
@@ -36,25 +28,7 @@ describe('GameStatus component', () => {
     renderStatus('lost');
 
     expect(
-      screen.getByText('Out of moves — 82% flooded. Try again!'),
+      screen.getByText('Out of moves — 82% flooded. Try again from the menu.'),
     ).toBeInTheDocument();
-  });
-
-  it('starts a new game', async () => {
-    const user = userEvent.setup();
-    const onNewGame = vi.fn();
-
-    render(
-      <GameStatus
-        movesUsed={0}
-        onNewGame={onNewGame}
-        progress={25}
-        status="playing"
-      />,
-    );
-
-    await user.click(screen.getByRole('button', { name: 'New game' }));
-
-    expect(onNewGame).toHaveBeenCalledOnce();
   });
 });

@@ -4,31 +4,22 @@ import userEvent from '@testing-library/user-event';
 import { App } from '.';
 
 describe('App component', () => {
-  it('renders the default game', () => {
+  it('starts a game with the selected difficulty', async () => {
+    const user = userEvent.setup();
     render(<App />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Color Flood' }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole('region', { name: 'Color Flood menu' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'Color Flood game' }),
+    ).not.toBeInTheDocument();
+    expect(
       screen.getByText(/14 × 14 grid · 6 colors · 25 moves/),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Normal' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.getByTestId('moves-left')).toHaveTextContent('25');
-    expect(screen.getAllByRole('button', { name: /^Flood with/ })).toHaveLength(
-      6,
-    );
-
-    const board = screen.getByRole('img', { name: /^Game board/ });
-    expect(board.querySelectorAll('[data-color]')).toHaveLength(196);
-  });
-
-  it('starts a new game when the difficulty changes', async () => {
-    const user = userEvent.setup();
-    render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Easy' }));
 
@@ -39,6 +30,20 @@ describe('App component', () => {
       'aria-pressed',
       'true',
     );
+
+    await user.click(screen.getByRole('button', { name: 'New game' }));
+
+    expect(
+      screen.getByRole('region', { name: 'Color Flood game' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'Color Flood menu' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Easy' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText('Easy')).toBeInTheDocument();
+    expect(screen.getByText(/10 × 10/)).toBeInTheDocument();
     expect(screen.getByTestId('moves-left')).toHaveTextContent('20');
     expect(screen.getAllByRole('button', { name: /^Flood with/ })).toHaveLength(
       5,
@@ -46,5 +51,38 @@ describe('App component', () => {
 
     const board = screen.getByRole('img', { name: /^Game board/ });
     expect(board.querySelectorAll('[data-color]')).toHaveLength(100);
+  });
+
+  it('returns to the menu and starts a fresh game', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'New game' }));
+
+    const availableColors = screen
+      .getAllByRole('button', { name: /^Flood with/ })
+      .filter((button) => !button.matches(':disabled'));
+
+    expect(availableColors).toHaveLength(5);
+
+    await user.click(availableColors[0]);
+
+    expect(screen.getByTestId('moves-left')).toHaveTextContent('24');
+
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+
+    expect(
+      screen.getByRole('region', { name: 'Color Flood menu' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'Color Flood game' }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'New game' }));
+
+    expect(
+      screen.getByRole('region', { name: 'Color Flood game' }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('moves-left')).toHaveTextContent('25');
   });
 });

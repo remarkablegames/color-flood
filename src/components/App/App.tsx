@@ -2,14 +2,28 @@ import { useState } from 'react';
 import { DEFAULT_DIFFICULTY, DIFFICULTY_BY_ID } from 'src/config/game';
 import type { DifficultyId } from 'src/types/game';
 
-import { DifficultyPicker } from '../DifficultyPicker';
 import { Game } from '../Game';
+import { Menu } from '../Menu';
+
+type Screen = 'menu' | 'game';
+
+const CARD_CLASS_NAME =
+  'w-full max-w-xl rounded-3xl border border-white/60 bg-white/85 p-4 shadow-xl shadow-indigo-500/10 backdrop-blur sm:p-6 dark:border-white/10 dark:bg-slate-900/85 dark:shadow-black/30';
 
 export function App() {
+  const [screen, setScreen] = useState<Screen>('menu');
   const [difficulty, setDifficulty] = useState(DEFAULT_DIFFICULTY);
 
   function handleDifficultyChange(id: DifficultyId) {
     setDifficulty(DIFFICULTY_BY_ID[id]);
+  }
+
+  function startGame() {
+    setScreen('game');
+  }
+
+  function openMenu() {
+    setScreen('menu');
   }
 
   return (
@@ -27,27 +41,39 @@ export function App() {
       </header>
 
       <section
-        aria-label="Color Flood settings and board"
-        className="w-full max-w-xl rounded-3xl border border-white/60 bg-white/85 p-4 shadow-xl shadow-indigo-500/10 backdrop-blur sm:p-6 dark:border-white/10 dark:bg-slate-900/85 dark:shadow-black/30"
+        aria-label={screen === 'menu' ? 'Color Flood menu' : 'Color Flood game'}
+        className={CARD_CLASS_NAME}
       >
-        <DifficultyPicker
-          onChange={handleDifficultyChange}
-          value={difficulty.id}
-        />
+        {screen === 'menu' ? (
+          <Menu
+            difficulty={difficulty}
+            onChangeDifficulty={handleDifficultyChange}
+            onStart={startGame}
+          />
+        ) : (
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-3">
+              <button
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                onClick={openMenu}
+                type="button"
+              >
+                <span aria-hidden="true">← </span>
+                Menu
+              </button>
+              <p className="text-right text-sm text-slate-500 dark:text-slate-400">
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                  {difficulty.label}
+                </span>
+                {' · '}
+                {difficulty.size} × {difficulty.size}
+              </p>
+            </div>
 
-        <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
-          {difficulty.size} × {difficulty.size} grid ·{' '}
-          {difficulty.colorIds.length} colors · {difficulty.moveLimit} moves
-        </p>
-
-        <div className="mt-5">
-          <Game difficulty={difficulty} key={difficulty.id} />
-        </div>
+            <Game difficulty={difficulty} />
+          </div>
+        )}
       </section>
-
-      <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-        Flood every cell before you run out of moves.
-      </p>
     </main>
   );
 }
