@@ -40,7 +40,13 @@ describe('App component', () => {
       screen.queryByRole('region', { name: 'Color Flood menu' }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: 'Easy' }),
+      screen.queryByRole('region', { name: 'Color Flood menu' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { level: 1, name: 'Color Flood' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Flood the board from the top-left/),
     ).not.toBeInTheDocument();
     expect(screen.getByText('Easy')).toBeInTheDocument();
     expect(screen.getByText(/10 × 10/)).toBeInTheDocument();
@@ -83,6 +89,12 @@ describe('App component', () => {
     expect(
       screen.getByRole('region', { name: 'Color Flood game' }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { level: 1, name: 'Color Flood' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Flood the board from the top-left/),
+    ).not.toBeInTheDocument();
     expect(screen.getByLabelText('Moves left')).toHaveTextContent('25');
   });
 });
