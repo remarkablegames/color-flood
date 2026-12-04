@@ -1,5 +1,5 @@
 export type ColorId =
-  'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink';
+  'red' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink' | 'cyan';
 
 export interface Color {
   id: ColorId;
