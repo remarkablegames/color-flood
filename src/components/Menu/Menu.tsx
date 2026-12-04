@@ -14,15 +14,15 @@ export function Menu({ difficulty, onChangeDifficulty, onStart }: MenuProps) {
     <div className="flex flex-col gap-5">
       <div className="text-center">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-          New game
+          New Game
         </h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-md mt-1 text-slate-600 dark:text-slate-300">
           Choose a difficulty, then start a fresh board.
         </p>
       </div>
 
       <div>
-        <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <p className="text-md mb-2 font-semibold text-slate-700 dark:text-slate-200">
           Difficulty
         </p>
         <DifficultyPicker onChange={onChangeDifficulty} value={difficulty.id} />
@@ -40,7 +40,7 @@ export function Menu({ difficulty, onChangeDifficulty, onStart }: MenuProps) {
         onClick={onStart}
         type="button"
       >
-        New game
+        Start
       </Button>
 
       <p className="rounded-2xl bg-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-600 dark:bg-slate-800 dark:text-slate-300">

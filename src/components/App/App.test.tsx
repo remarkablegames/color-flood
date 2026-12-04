@@ -31,7 +31,7 @@ describe('App component', () => {
       'true',
     );
 
-    await user.click(screen.getByRole('button', { name: 'New game' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(
       screen.getByRole('region', { name: 'Color Flood game' }),
@@ -63,7 +63,7 @@ describe('App component', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'New game' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
 
     const availableColors = screen
       .getAllByRole('button', { name: /^Flood with/ })
@@ -84,7 +84,7 @@ describe('App component', () => {
       screen.queryByRole('region', { name: 'Color Flood game' }),
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'New game' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(
       screen.getByRole('region', { name: 'Color Flood game' }),
@@ -102,7 +102,7 @@ describe('App component', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'New game' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(screen.getByLabelText('Moves left')).toHaveTextContent('25');
 

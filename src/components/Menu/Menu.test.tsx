@@ -19,7 +19,7 @@ describe('Menu component', () => {
     );
 
     expect(
-      screen.getByRole('heading', { level: 2, name: 'New game' }),
+      screen.getByRole('heading', { level: 2, name: 'New Game' }),
     ).toBeVisible();
     expect(screen.getByText('Difficulty', { selector: 'p' })).toBeVisible();
     expect(
@@ -34,7 +34,7 @@ describe('Menu component', () => {
 
     expect(onChangeDifficulty).toHaveBeenCalledWith('hard');
 
-    await user.click(screen.getByRole('button', { name: 'New game' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(onStart).toHaveBeenCalledOnce();
   });
