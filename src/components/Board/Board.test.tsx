@@ -59,4 +59,31 @@ describe('Board component', () => {
 
     expect(cells).toHaveLength(4);
   });
+
+  it('shows the top-left arrow when showArrow is true', () => {
+    render(
+      <Board
+        board={board}
+        floodedCells={floodedCells}
+        newlyFloodedCells={[]}
+        progress={75}
+        showArrow
+      />,
+    );
+
+    expect(screen.getByLabelText('Start here')).toBeVisible();
+  });
+
+  it('hides the top-left arrow when showArrow is false', () => {
+    render(
+      <Board
+        board={board}
+        floodedCells={floodedCells}
+        newlyFloodedCells={[]}
+        progress={75}
+      />,
+    );
+
+    expect(screen.queryByLabelText('Start here')).not.toBeInTheDocument();
+  });
 });

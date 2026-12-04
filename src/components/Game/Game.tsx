@@ -40,6 +40,7 @@ export function Game({ difficulty, random }: GameProps) {
         floodedCells={floodedCells}
         newlyFloodedCells={newlyFloodedCells}
         progress={progress}
+        showArrow={movesUsed === 0}
       />
 
       <dl className="grid grid-cols-2 gap-3">

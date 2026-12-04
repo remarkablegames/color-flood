@@ -10,6 +10,7 @@ interface BoardProps {
   floodedCells: CellCoordinate[];
   newlyFloodedCells: CellCoordinate[];
   progress: number;
+  showArrow?: boolean;
 }
 
 export function Board({
@@ -17,6 +18,7 @@ export function Board({
   floodedCells,
   newlyFloodedCells,
   progress,
+  showArrow = false,
 }: BoardProps) {
   const flooded = new Set(
     floodedCells.map(([row, column]) => `${String(row)}:${String(column)}`),
@@ -73,33 +75,54 @@ export function Board({
       className="rounded-2xl border border-slate-200/80 bg-slate-100/80 p-1.5 shadow-inner sm:p-2 dark:border-white/10 dark:bg-slate-800/80"
       role="img"
     >
-      <div
-        aria-hidden="true"
-        className="grid gap-[2px]"
-        style={{
-          gridTemplateColumns: `repeat(${String(board.length)}, minmax(0, 1fr))`,
-        }}
-      >
-        {board.map((row, rowIndex) =>
-          row.map((colorId, columnIndex) => {
-            const key = `${String(rowIndex)}:${String(columnIndex)}`;
-            const isFlooded = flooded.has(key);
-
-            return (
-              <div
-                ref={(element) => {
-                  cellRefs.current[key] = element ?? null;
-                }}
-                className={`aspect-square rounded-[3px] motion-reduce:transition-none ${
-                  COLOR_MAP[colorId].swatchClassName
-                } ${isFlooded ? 'ring-1 ring-white/30 ring-inset' : ''}`}
-                data-color={colorId}
-                data-flooded={isFlooded}
-                key={key}
-              />
-            );
-          }),
+      <div className="relative w-full">
+        {showArrow && (
+          <div
+            aria-label="Start here"
+            className="pointer-events-none absolute -top-6 -translate-x-1/2 animate-bounce motion-reduce:animate-none"
+            style={{ left: `calc(50% / ${String(board.length)})` }}
+          >
+            <svg
+              className="h-5 w-5 text-slate-400 dark:text-slate-300"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
         )}
+        <div
+          aria-hidden="true"
+          className="grid gap-[2px]"
+          style={{
+            gridTemplateColumns: `repeat(${String(board.length)}, minmax(0, 1fr))`,
+          }}
+        >
+          {board.map((row, rowIndex) =>
+            row.map((colorId, columnIndex) => {
+              const key = `${String(rowIndex)}:${String(columnIndex)}`;
+              const isFlooded = flooded.has(key);
+
+              return (
+                <div
+                  ref={(element) => {
+                    cellRefs.current[key] = element ?? null;
+                  }}
+                  className={`aspect-square rounded-[3px] motion-reduce:transition-none ${
+                    COLOR_MAP[colorId].swatchClassName
+                  } ${isFlooded ? 'ring-1 ring-white/30 ring-inset' : ''}`}
+                  data-color={colorId}
+                  data-flooded={isFlooded}
+                  key={key}
+                />
+              );
+            }),
+          )}
+        </div>
       </div>
     </div>
   );
