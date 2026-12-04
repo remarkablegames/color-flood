@@ -26,6 +26,22 @@ export function Game({ difficulty, random }: GameProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      <GameStatus movesUsed={movesUsed} progress={progress} status={status} />
+
+      <ColorPicker
+        colors={getDifficultyColors(difficulty)}
+        currentColor={currentColor}
+        disabled={status !== 'playing'}
+        onSelect={flood}
+      />
+
+      <Board
+        board={board}
+        floodedCells={floodedCells}
+        newlyFloodedCells={newlyFloodedCells}
+        progress={progress}
+      />
+
       <dl className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-slate-100 px-4 py-2.5 text-center dark:bg-slate-800">
           <dt className="text-sm font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
@@ -60,22 +76,6 @@ export function Game({ difficulty, random }: GameProps) {
           style={{ width: `${String(progress)}%` }}
         />
       </div>
-
-      <Board
-        board={board}
-        floodedCells={floodedCells}
-        newlyFloodedCells={newlyFloodedCells}
-        progress={progress}
-      />
-
-      <ColorPicker
-        colors={getDifficultyColors(difficulty)}
-        currentColor={currentColor}
-        disabled={status !== 'playing'}
-        onSelect={flood}
-      />
-
-      <GameStatus movesUsed={movesUsed} progress={progress} status={status} />
     </div>
   );
 }

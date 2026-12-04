@@ -37,7 +37,9 @@ describe('Game component', () => {
     expect(
       screen.getByRole('button', { name: 'Flood with Blue' }),
     ).toBeEnabled();
-    expect(screen.getByText('Pick a color to flood the board.')).toBeVisible();
+    expect(
+      screen.getByText('🎨 Pick a color to flood the board.'),
+    ).toBeVisible();
 
     await user.click(screen.getByRole('button', { name: 'Flood with Blue' }));
 
@@ -67,9 +69,7 @@ describe('Game component', () => {
     await user.click(screen.getByRole('button', { name: 'Flood with Blue' }));
 
     expect(screen.getByLabelText('Moves left')).toHaveTextContent('0');
-    expect(
-      screen.getByText('Out of moves — 75% flooded. Try again from the menu.'),
-    ).toBeVisible();
+    expect(screen.getByText('😭 No moves left — 75% flooded.')).toBeVisible();
     expect(
       screen.getByRole('button', { name: 'Flood with Blue' }),
     ).toBeDisabled();
