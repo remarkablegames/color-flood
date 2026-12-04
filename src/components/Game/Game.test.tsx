@@ -4,6 +4,8 @@ import type { Difficulty } from 'src/types/game';
 
 import { Game } from '.';
 
+vi.mock('canvas-confetti');
+
 const difficulty: Difficulty = {
   id: 'easy',
   label: 'Easy',

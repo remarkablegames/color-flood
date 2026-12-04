@@ -6,6 +6,7 @@ import type { Difficulty } from 'src/types/game';
 
 import { Board } from '../Board';
 import { ColorPicker } from '../ColorPicker';
+import { Confetti } from '../Confetti';
 import { GameStatus } from '../GameStatus';
 
 interface GameProps {
@@ -42,6 +43,8 @@ export function Game({ difficulty, random, ref }: GameProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      <Confetti status={status} />
+
       <GameStatus movesUsed={movesUsed} progress={progress} status={status} />
 
       <ColorPicker
