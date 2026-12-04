@@ -31,7 +31,7 @@ export function ColorPicker({
         return (
           <button
             aria-label={`Flood with ${color.name}`}
-            className={`flex w-16 flex-col items-center gap-1.5 rounded-xl px-1 py-1.5 transition focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none ${stateClassName}`}
+            className={`flex w-15 flex-col items-center gap-1.5 rounded-xl px-1 py-1.5 transition focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none sm:w-16 ${stateClassName}`}
             disabled={isDisabled}
             key={color.id}
             onClick={() => {
