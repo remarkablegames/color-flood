@@ -1,46 +1,52 @@
 import { useState } from 'react';
+import { DEFAULT_DIFFICULTY, DIFFICULTY_BY_ID } from 'src/config/game';
+import type { DifficultyId } from 'src/types/game';
 
-import { brands } from './brands';
+import { DifficultyPicker } from '../DifficultyPicker';
+import { Game } from '../Game';
 
 export function App() {
-  const [count, setCount] = useState(0);
+  const [difficulty, setDifficulty] = useState(DEFAULT_DIFFICULTY);
+
+  function handleDifficultyChange(id: DifficultyId) {
+    setDifficulty(DIFFICULTY_BY_ID[id]);
+  }
 
   return (
-    <main className="max-w-(--breakpoint-xl) p-8 text-center dark:bg-slate-900 dark:text-slate-100">
-      <div className="flex justify-center">
-        {brands.map(({ alt, href, src }) => (
-          <a key={href} href={href} rel="nofollow noopener" target="_blank">
-            <img
-              src={src}
-              className="m-4 h-24 hover:drop-shadow-2xl"
-              alt={alt}
-            />
-          </a>
-        ))}
-      </div>
-
-      <h1 className="my-10 text-5xl font-bold">Vite + React + Tailwind</h1>
-
-      <div className="p-8">
-        <button
-          className="cursor-pointer rounded-md border border-slate-300 bg-slate-50 px-4 py-2 text-center text-sm font-medium text-slate-800 shadow-xs transition-all hover:border-slate-800 focus:border-slate-800 focus:bg-slate-50 active:border-slate-800 active:bg-slate-50 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500 dark:focus:border-slate-500 dark:focus:bg-slate-800 dark:active:border-slate-500 dark:active:bg-slate-800"
-          onClick={() => {
-            setCount((count) => count + 1);
-          }}
-          type="button"
-        >
-          count is {count}
-        </button>
-
-        <p className="my-4 text-slate-600 dark:text-slate-400">
-          Edit{' '}
-          <code className="font-[monospace]">src/components/App/App.tsx</code>{' '}
-          and save to test HMR
+    <main className="flex min-h-dvh w-full flex-col items-center justify-center gap-6 px-3 py-8 sm:px-6">
+      <header className="text-center">
+        <div className="flex items-center justify-center gap-2">
+          <img alt="" className="h-12 w-12" src="logo.svg" />
+          <h1 className="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400">
+            Color Flood
+          </h1>
+        </div>
+        <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
+          Flood the board from the top-left. Pick a color to spread.
         </p>
-      </div>
+      </header>
 
-      <p className="text-slate-400 dark:text-slate-500">
-        Click on the Vite, React, and Tailwind logos to learn more
+      <section
+        aria-label="Color Flood settings and board"
+        className="w-full max-w-xl rounded-3xl border border-white/60 bg-white/85 p-4 shadow-xl shadow-indigo-500/10 backdrop-blur sm:p-6 dark:border-white/10 dark:bg-slate-900/85 dark:shadow-black/30"
+      >
+        <DifficultyPicker
+          onChange={handleDifficultyChange}
+          value={difficulty.id}
+        />
+
+        <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+          {difficulty.size} × {difficulty.size} grid ·{' '}
+          {difficulty.colorIds.length} colors · {difficulty.moveLimit} moves
+        </p>
+
+        <div className="mt-5">
+          <Game difficulty={difficulty} key={difficulty.id} />
+        </div>
+      </section>
+
+      <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+        Flood every cell before you run out of moves.
       </p>
     </main>
   );

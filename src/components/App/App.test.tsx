@@ -4,29 +4,47 @@ import userEvent from '@testing-library/user-event';
 import { App } from '.';
 
 describe('App component', () => {
-  it('renders without crashing', () => {
+  it('renders the default game', () => {
     render(<App />);
 
-    const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Color Flood' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/14 × 14 grid · 6 colors · 25 moves/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Normal' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByTestId('moves-left')).toHaveTextContent('25');
+    expect(screen.getAllByRole('button', { name: /^Flood with/ })).toHaveLength(
+      6,
+    );
 
-    const button = screen.getByRole('button', { name: /count is 0/i });
-    expect(button).toBeInTheDocument();
-
-    const images = screen.getAllByRole('img');
-    expect(images).toHaveLength(3);
+    const board = screen.getByRole('img', { name: /^Game board/ });
+    expect(board.querySelectorAll('[data-color]')).toHaveLength(196);
   });
 
-  it('button click increments count', async () => {
+  it('starts a new game when the difficulty changes', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const button = screen.getByRole('button', { name: /count is 0/i });
+    await user.click(screen.getByRole('button', { name: 'Easy' }));
 
-    await user.click(button);
-    expect(button).toHaveTextContent('count is 1');
+    expect(
+      screen.getByText(/10 × 10 grid · 5 colors · 20 moves/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Easy' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByTestId('moves-left')).toHaveTextContent('20');
+    expect(screen.getAllByRole('button', { name: /^Flood with/ })).toHaveLength(
+      5,
+    );
 
-    await user.click(button);
-    expect(button).toHaveTextContent('count is 2');
+    const board = screen.getByRole('img', { name: /^Game board/ });
+    expect(board.querySelectorAll('[data-color]')).toHaveLength(100);
   });
 });

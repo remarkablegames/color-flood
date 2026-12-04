@@ -20,6 +20,22 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/color-flood/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/color-flood/releases/latest/download/linux.zip)
 
+## How to Play
+
+Your territory starts in the top-left corner of the grid. Pick a color to flood every connected cell you control.
+
+- The flood spreads to adjacent cells of the chosen color and absorbs them.
+- The moves counter shows how many turns remain.
+- Flood every cell to win. If you run out of moves first, start a new game and try again.
+
+### Difficulty
+
+| Difficulty | Board | Colors | Moves |
+| ---------- | ----- | ------ | ----- |
+| Easy       | 10×10 | 5      | 20    |
+| Normal     | 14×14 | 6      | 25    |
+| Hard       | 18×18 | 7      | 32    |
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
