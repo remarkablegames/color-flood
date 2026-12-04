@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { COLOR_MAP } from 'src/config/game';
 import type { Board as BoardGrid, CellCoordinate } from 'src/types/game';
 
-const STAGGER_MS = 25;
-const ANIMATION_DURATION_MS = 180;
+const STAGGER_MS = 60;
+const ANIMATION_DURATION_MS = 300;
 
 interface BoardProps {
   board: BoardGrid;
