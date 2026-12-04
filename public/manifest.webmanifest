@@ -1,7 +1,7 @@
 {
-  "name": "Vite React Tailwind Template",
-  "short_name": "Vite React Tailwind Template",
-  "description": "Vite React Tailwind Template",
+  "name": "Color Flood",
+  "short_name": "Color Flood",
+  "description": "Color Flood",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

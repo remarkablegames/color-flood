@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
+  <img src="public/logo.svg" width="100" alt="Color Flood">
 </p>
 
 # Color Flood
 
-[![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
-[![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
+[![build](https://github.com/remarkablegames/color-flood/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/color-flood/actions/workflows/build.yml)
+[![test](https://github.com/remarkablegames/color-flood/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/color-flood/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/color-flood/graph/badge.svg?token=R1WrClC9wL)](https://codecov.io/gh/remarkablegames/color-flood)
 
-⚡ Vite React Tailwind Template
+🎨 Take over the grid one color at a time. Choose colors to absorb connected tiles, spread across the board, and clear every square before you run out of moves.
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/vite-react-tailwind-template/)
+- [remarkablegames](https://remarkablegames.org/color-flood/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/color-flood/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/color-flood/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/color-flood/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/vite-react-tailwind-template.git
-cd vite-react-tailwind-template
+git clone https://github.com/remarkablegames/color-flood.git
+cd color-flood
 ```
 
 Install the dependencies:
