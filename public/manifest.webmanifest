@@ -1,7 +1,7 @@
 {
   "name": "Color Flood",
   "short_name": "Color Flood",
-  "description": "Color Flood",
+  "description": "🎨 Color Flood is a puzzle game where you fill the grid one color at a time.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

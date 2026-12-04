@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/color-flood/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/color-flood/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/color-flood/graph/badge.svg?token=R1WrClC9wL)](https://codecov.io/gh/remarkablegames/color-flood)
 
-🎨 Take over the grid one color at a time. Choose colors to absorb connected tiles, spread across the board, and clear every square before you run out of moves.
+🎨 **Color Flood** is a puzzle game where you fill the grid one color at a time.
 
 Play in your browser:
 
