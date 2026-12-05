@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Color Flood">
+  <img src="public/cover.png" width="600" alt="Color Flood">
 </p>
 
 # Color Flood
