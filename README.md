@@ -22,6 +22,8 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/color-flood/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/color-flood/releases/latest/download/linux.zip)
 
+Watch the [YouTube video](https://youtu.be/mOfH3b5mR70).
+
 ## Features
 
 - Three difficulty levels: Easy, Normal, and Hard
