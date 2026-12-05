@@ -4,8 +4,8 @@
   "description": "🎨 Color Flood is a puzzle game where you fill the grid one color at a time.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#e0e7ff",
+  "theme_color": "#e0e7ff",
   "orientation": "portrait-primary",
   "icons": [
     {
