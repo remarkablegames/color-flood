@@ -20,6 +20,13 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/color-flood/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/color-flood/releases/latest/download/linux.zip)
 
+## Features
+
+- Three difficulty levels: Easy, Normal, and Hard
+- Color picker with 5 to 7 colors
+- Real-time progress tracking: moves remaining and percentage of the board flooded
+- Responsive layout with dark-mode support
+
 ## How to Play
 
 Your territory starts in the top-left corner of the grid. Pick a color to flood every connected cell you control.
