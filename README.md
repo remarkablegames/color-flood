@@ -12,6 +12,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/color-flood)
+- [itch.io](https://remarkablegames.itch.io/color-flood)
 - [remarkablegames](https://remarkablegames.org/color-flood/)
 
 Or download for desktop:
