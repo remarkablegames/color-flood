@@ -43,6 +43,10 @@ Your territory starts in the top-left corner of the grid. Pick a color to flood 
 | Normal     | 14×14 | 6      | 25    |
 | Hard       | 18×18 | 7      | 32    |
 
+## Credits
+
+- Sound effects from [websfx](https://github.com/remarkablemark/websfx)
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
