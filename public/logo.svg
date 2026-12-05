@@ -1,3 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🎨</text>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 100"
+  role="img"
+  aria-labelledby="logo-title"
+>
+  <title id="logo-title">Color Flood</title>
+
+  <defs>
+    <linearGradient
+      id="logo-background"
+      x1="0"
+      y1="0"
+      x2="100"
+      y2="100"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#0f172a" />
+      <stop offset="1" stop-color="#1e1b4b" />
+    </linearGradient>
+
+    <linearGradient
+      id="logo-flood"
+      x1="14"
+      y1="14"
+      x2="60"
+      y2="60"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#22d3ee" />
+      <stop offset="1" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100" height="100" rx="22" fill="url(#logo-background)" />
+  <rect
+    x="0.5"
+    y="0.5"
+    width="99"
+    height="99"
+    rx="21.5"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.12"
+  />
+
+  <g fill="url(#logo-flood)">
+    <rect x="14" y="14" width="20" height="20" rx="5" />
+    <rect x="40" y="14" width="20" height="20" rx="5" />
+    <rect x="14" y="40" width="20" height="20" rx="5" />
+    <rect x="40" y="40" width="20" height="20" rx="5" />
+  </g>
+
+  <rect x="66" y="14" width="20" height="20" rx="5" fill="#facc15" />
+  <rect x="66" y="40" width="20" height="20" rx="5" fill="#ef4444" />
+  <rect x="14" y="66" width="20" height="20" rx="5" fill="#22c55e" />
+  <rect x="40" y="66" width="20" height="20" rx="5" fill="#a855f7" />
+  <rect x="66" y="66" width="20" height="20" rx="5" fill="#ec4899" />
 </svg>
