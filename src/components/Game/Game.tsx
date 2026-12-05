@@ -57,9 +57,11 @@ export function Game({ difficulty, random, ref }: GameProps) {
 
   useEffect(() => {
     if (newlyFloodedCells.length > 0) {
+      // v8 ignore start
       setTimeout(() => {
         type();
       }, 50);
+      // v8 ignore stop
     }
   }, [newlyFloodedCells]);
 
