@@ -22,7 +22,7 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/color-flood/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/color-flood/releases/latest/download/linux.zip)
 
-Watch the [YouTube video](https://youtu.be/mOfH3b5mR70).
+Read the [blog post](https://remarkablegames.org/posts/color-flood/) or watch the [YouTube video](https://youtu.be/mOfH3b5mR70).
 
 ## Features
 
@@ -33,10 +33,10 @@ Watch the [YouTube video](https://youtu.be/mOfH3b5mR70).
 
 ## How to Play
 
-Your territory starts in the top-left corner of the grid. Pick a color to flood every connected cell you control.
+Your territory starts in the top-left corner. Pick a color to expand your territory and keep going until the whole board is one color.
 
-- The flood spreads to adjacent cells of the chosen color and absorbs them.
-- The moves counter shows how many turns remain.
+- Your territory expands into adjacent cells that match the color you pick.
+- The move counter shows how many turns you have left.
 - Flood every cell to win. If you run out of moves first, start a new game and try again.
 
 ### Difficulty
